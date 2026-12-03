@@ -15,7 +15,8 @@ DB_FAKE_MIGRATE = False
 
 # Session settings
 SESSION_TYPE = "database"
-SESSION_SECRET_KEY = None  # Will be auto-generated if None
+# The session secret is read from the COOLPROP_SESSION_SECRET environment
+# variable in common.py; it is never stored in this repo.
 
 # Security settings
 ALLOWED_HOSTS = ["*"]  # Update for production
