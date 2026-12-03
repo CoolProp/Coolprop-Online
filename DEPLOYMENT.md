@@ -103,24 +103,28 @@ In the **"Static files"** section:
 - URL: `/static`
 - Directory: `/home/YOUR_USERNAME/Coolprop-Online/apps/coolpropgit/static`
 
-### 8. Update Session Secret
+### 8. Set the Session Secret
 
-For security, update the session secret in `common.py`:
+The app reads its session secret from the `COOLPROP_SESSION_SECRET`
+environment variable (at least 32 characters) and **will not load without
+it**.  py4web catches the error, so the symptom is that every page returns
+404; the **Error log** on the Web tab shows the `RuntimeError` naming the
+variable.  Never put the secret in `common.py`: the repo is public.
 
-```bash
-cd ~/Coolprop-Online/apps/coolpropgit
-nano common.py
-```
-
-Change:
-```python
-session = Session(secret="your-very-long-random-secret-key-here")
-```
-
-Generate a secure key:
+Generate a key:
 ```bash
 python3 -c "import secrets; print(secrets.token_hex(32))"
 ```
+
+Add it to the top of the WSGI configuration file (Web tab), **before** the
+line that imports the application:
+```python
+import os
+os.environ["COOLPROP_SESSION_SECRET"] = "PASTE-THE-GENERATED-KEY-HERE"
+```
+
+The WSGI file lives outside the repo, so `git pull` never touches it.
+Changing the key logs everyone out, which is harmless here.
 
 ### 9. Reload Web App
 
@@ -174,7 +178,8 @@ Make sure static files path is correct in Web tab:
 
 ## Updating the Application
 
-To update after pushing changes:
+To update after pushing changes (make sure `COOLPROP_SESSION_SECRET` is set
+in the WSGI file first; see step 8):
 
 ```bash
 cd ~/Coolprop-Online
