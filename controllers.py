@@ -327,7 +327,7 @@ def next():
             ),
             TR(
                 TD("Constant-volume specific heat [J/kg/K]"),
-                TD(f"{HEOS.cvmolar():.6g}"),
+                TD(f"{HEOS.cvmass():.6g}"),
             ),
         ]
 
